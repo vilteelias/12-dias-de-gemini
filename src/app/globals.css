@@ -1,26 +1,461 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FCF1DB;
+  --foreground: #192B23;
+  --christmas-red: #7F1A1C;
+  --merry-mint: #7B925E;
+  --snowfall: #FCF1DB;
+  --fresh-pine: #192B23;
+  --hot-chocolate: #563A25;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: "Lora", Georgia, "Times New Roman", serif;
+  --font-serif: "Cinzel", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Fondo verde pino navideño profundo con textura sutil */
+.antique-paper {
+  background-color: #192B23;
+  background-image:
+    radial-gradient(ellipse at top center, rgba(123, 146, 94, 0.28) 0%, rgba(25, 43, 35, 0.92) 55%, rgba(14, 26, 21, 1) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(252, 241, 219, 0.025) 0px,
+      rgba(252, 241, 219, 0.025) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+}
+
+.airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #7F1A1C 0px,
+    #7F1A1C 12px,
+    #FCF1DB 12px,
+    #FCF1DB 20px,
+    #192B23 20px,
+    #192B23 32px,
+    #FCF1DB 32px,
+    #FCF1DB 38px,
+    #7B925E 38px,
+    #7B925E 46px,
+    #FCF1DB 46px,
+    #FCF1DB 52px
+  );
+}
+
+.font-handwriting {
+  font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", "Apple Chancery", cursive;
+}
+
+.font-letter {
+  font-family: var(--font-garamond), "EB Garamond", Georgia, serif;
+}
+
+.postcard-stamp-frame {
+  position: relative;
+  background-color: #F3E4C8;
+  border: 2px dashed rgba(127, 26, 28, 0.55);
+  box-shadow:
+    0 0 0 6px #F3E4C8,
+    0 0 0 8px rgba(123, 146, 94, 0.7),
+    0 16px 36px rgba(10, 18, 14, 0.45);
+}
+
+.postage-stamp {
+  background-color: #7F1A1C;
+  border: 2px dotted #FCF1DB;
+  box-shadow: 0 0 0 2px #7F1A1C, 0 3px 8px rgba(25, 43, 35, 0.28);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.5), 108vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #ffffff;
+  line-height: 1;
+  user-select: none;
+  text-shadow:
+    0 1px 3px rgba(86, 58, 37, 0.45),
+    0 0 8px rgba(255, 255, 255, 0.9);
+  will-change: transform;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes glide-right {
+  0% {
+    transform: translate3d(-18vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, -10px, 0);
+  }
+  100% {
+    transform: translate3d(118vw, 0, 0);
+  }
+}
+
+@keyframes glide-left {
+  0% {
+    transform: translate3d(118vw, 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, 8px, 0);
+  }
+  100% {
+    transform: translate3d(-18vw, 0, 0);
+  }
+}
+
+.bg-parade-right {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation: glide-right 28s linear infinite;
+}
+
+.bg-parade-left {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation: glide-left 34s linear infinite;
+}
+
+@keyframes led-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+    filter: brightness(0.75);
+  }
+}
+
+.led-bulb {
+  will-change: opacity, transform;
+  animation: led-twinkle 2.4s ease-in-out infinite;
+}
+
+/* Fondo medieval oscuro cálido con textura sutil de grano en SVG embebido */
+.medieval-bg {
+  background-color: #120d0a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 15%, rgba(217, 119, 6, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse at 82% 85%, rgba(127, 26, 28, 0.2) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(42, 26, 16, 0.45) 0%, #120d0a 100%);
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.07) translate(-1%, -1%);
+  }
+}
+
+.animate-ken-burns {
+  will-change: transform;
+  animation: kenBurnsSlow 24s ease-in-out infinite alternate;
+}
+
+@keyframes candleBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-candle-breath {
+  animation: candleBreath 6s ease-in-out infinite;
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.65);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--ember-drift, 18px), -50vh, 0) scale(1);
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(calc(var(--ember-drift, 18px) * -0.6), -105vh, 0) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fef08a 0%, #f59e0b 55%, rgba(217, 119, 6, 0) 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+  will-change: transform, opacity;
+  animation-name: emberFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Pergamino envejecido (#f1dfb8 a #e2c896) con bordes marrón dorado (#7c5329) y sombra interior sepia */
+.parchment-panel {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 249, 232, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 82% 86%, rgba(162, 118, 62, 0.22) 0%, transparent 52%),
+    linear-gradient(180deg, #f1dfb8 0%, #ead3a4 55%, #e2c896 100%);
+  border: 2px solid #7c5329;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 246, 224, 0.55),
+    inset 0 0 32px rgba(108, 68, 28, 0.26),
+    0 18px 40px rgba(10, 6, 4, 0.65);
+}
+
+.parchment-banner {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 250, 236, 0.58) 0%, transparent 65%),
+    linear-gradient(180deg, #f1dfb8 0%, #e2c896 100%);
+  border: 2px solid #7c5329;
+  box-shadow:
+    inset 0 0 22px rgba(108, 68, 28, 0.24),
+    0 14px 32px rgba(10, 6, 4, 0.6);
+}
+
+/* Parpadeo cálido ambiental tipo vela / antorcha */
+@keyframes candle-ambient {
+  0%, 100% {
+    opacity: 0.22;
+  }
+  30% {
+    opacity: 0.34;
+  }
+  60% {
+    opacity: 0.26;
+  }
+  85% {
+    opacity: 0.38;
+  }
+}
+
+.candle-ambient-glow {
+  animation: candle-ambient 3.8s ease-in-out infinite;
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, #b93134 0%, #7F1A1C 65%, #510d0e 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 210, 200, 0.35),
+    inset 0 -3px 6px rgba(35, 5, 6, 0.6),
+    0 4px 10px rgba(25, 14, 8, 0.45);
+}
+
+/* Llamas de velas y faroles */
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.06, 0.95) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.94, 1.07) rotate(-2deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.04, 0.98) rotate(1deg);
+    opacity: 0.98;
+  }
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candle-flicker 1.9s ease-in-out infinite;
+}
+
+/* Partículas doradas flotantes */
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 18px), -140px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.magic-ember {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff3c4 0%, #f5b942 60%, transparent 100%);
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.8);
+  will-change: transform, opacity;
+  animation: ember-rise var(--ember-duration, 7s) ease-in-out infinite;
+}
+
+/* Animaciones de Santa y su dragón */
+@keyframes santa-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes santa-peek {
+  0%, 58%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  68%, 85% {
+    transform: translateY(-3px) rotate(2.5deg);
+  }
+}
+
+@keyframes santa-quill-write {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(5px, -3px) rotate(7deg);
+  }
+  50% {
+    transform: translate(-3px, 2px) rotate(-5deg);
+  }
+  75% {
+    transform: translate(4px, 1px) rotate(5deg);
+  }
+}
+
+@keyframes santa-raise-letter {
+  0% {
+    transform: translateY(8px) scale(0.96);
+  }
+  60% {
+    transform: translateY(-7px) scale(1.03);
+  }
+  100% {
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@keyframes dragon-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% {
+    transform: scale(0.75) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+.anim-santa-breathe {
+  animation: santa-breathe 3.6s ease-in-out infinite;
+}
+
+.anim-santa-peek {
+  transform-origin: 120px 95px;
+  animation: santa-peek 4.4s ease-in-out infinite;
+}
+
+.anim-quill-write {
+  transform-origin: 175px 158px;
+  animation: santa-quill-write 0.75s ease-in-out infinite;
+}
+
+.anim-raise-letter {
+  animation: santa-raise-letter 0.9s ease-out forwards;
+}
+
+.anim-dragon-bob {
+  transform-origin: 185px 108px;
+  animation: dragon-bob 3.2s ease-in-out infinite;
+}
+
+.anim-sparkle-pop {
+  transform-origin: center;
+  animation: sparkle-pop 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .bg-parade-right,
+  .bg-parade-left,
+  .led-bulb,
+  .candle-flame,
+  .magic-ember,
+  .anim-santa-breathe,
+  .anim-santa-peek,
+  .anim-quill-write,
+  .anim-raise-letter,
+  .anim-dragon-bob,
+  .anim-sparkle-pop,
+  .animate-candle-breath,
+  .animate-ken-burns,
+  .ember-particle {
+    animation: none;
+  }
+  .snowflake,
+  .bg-parade-right,
+  .bg-parade-left,
+  .magic-ember,
+  .ember-particle {
+    display: none;
+  }
 }
