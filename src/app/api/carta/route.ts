@@ -27,7 +27,7 @@ Reglas:
 
 export async function POST(req: Request) {
   try {
-    if (!PROJECT_ID || PROJECT_ID === "gdp-event-wixeht") {
+    if (!PROJECT_ID) {
       return NextResponse.json(
         { error: "Falta configurar tu Project ID de Google Cloud en el servidor." },
         { status: 500 }
